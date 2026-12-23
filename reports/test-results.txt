@@ -1,0 +1,37 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\reservation safe\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\reservation safe
+collecting ... collected 29 items
+
+tests/test_concurrency.py::test_40_parallel_reservations_against_10_items_never_oversells PASSED [  3%]
+tests/test_concurrency.py::test_parallel_cancel_and_expiry_release_stock_exactly_once PASSED [  6%]
+tests/test_reservations.py::test_successful_reservation_updates_stock_and_writes_audit PASSED [ 10%]
+tests/test_reservations.py::test_reservation_rejected_when_stock_is_insufficient PASSED [ 13%]
+tests/test_reservations.py::test_invalid_and_zero_quantities_rejected[0] PASSED [ 17%]
+tests/test_reservations.py::test_invalid_and_zero_quantities_rejected[-1] PASSED [ 20%]
+tests/test_reservations.py::test_invalid_and_zero_quantities_rejected[-100] PASSED [ 24%]
+tests/test_reservations.py::test_invalid_and_zero_quantities_rejected[1.5] PASSED [ 27%]
+tests/test_reservations.py::test_invalid_and_zero_quantities_rejected[2] PASSED [ 31%]
+tests/test_reservations.py::test_invalid_and_zero_quantities_rejected[None] PASSED [ 34%]
+tests/test_reservations.py::test_invalid_and_zero_quantities_rejected[True] PASSED [ 37%]
+tests/test_reservations.py::test_invalid_and_zero_quantities_rejected[False] PASSED [ 41%]
+tests/test_reservations.py::test_invalid_or_missing_ids_rejected[] PASSED [ 44%]
+tests/test_reservations.py::test_invalid_or_missing_ids_rejected[   ] PASSED [ 48%]
+tests/test_reservations.py::test_invalid_or_missing_ids_rejected[None] PASSED [ 51%]
+tests/test_reservations.py::test_invalid_or_missing_ids_rejected[123] PASSED [ 55%]
+tests/test_reservations.py::test_duplicate_product_and_invalid_status_filter_rejected PASSED [ 58%]
+tests/test_reservations.py::test_cancel_reservation_releases_stock_exactly_once PASSED [ 62%]
+tests/test_reservations.py::test_expired_reservation_releases_stock PASSED [ 65%]
+tests/test_reservations.py::test_running_expiry_worker_twice_does_not_release_stock_twice PASSED [ 68%]
+tests/test_reservations.py::test_background_expiry_worker_thread_expires_due_reservation PASSED [ 72%]
+tests/test_reservations.py::test_database_rollback_preserves_consistent_stock_on_failure PASSED [ 75%]
+tests/test_reservations.py::test_adjust_stock_prevents_negative_stock PASSED [ 79%]
+tests/test_retention.py::test_soft_deleted_product_can_be_restored PASSED [ 82%]
+tests/test_retention.py::test_soft_deleted_reservation_can_be_restored_safely PASSED [ 86%]
+tests/test_retention.py::test_restore_reservation_with_reactivate_validates_parent_and_stock PASSED [ 89%]
+tests/test_retention.py::test_audit_history_remains_after_soft_deletion PASSED [ 93%]
+tests/test_retention.py::test_database_triggers_block_hard_deletes_and_audit_updates PASSED [ 96%]
+tests/test_retention.py::test_retention_calculation_handles_leap_day PASSED [100%]
+
+============================= 29 passed in 4.70s ==============================
